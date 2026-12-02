@@ -1,0 +1,13 @@
+B1 | synthetic statements, hedges, questions and jokes
+|   Threshold | Name saved   | Hedged city saved   | Noise saved   |   Fields |
+|-------------|--------------|---------------------|---------------|----------|
+|        0.30 | True         | True                | False         |        2 |
+|        0.70 | True         | False               | False         |        1 |
+|        0.98 | False        | False               | False         |        0 |
+
+B2 | conversations.json
+| TTL   |   Recall |   Bytes | Final fields                                                                              |
+|-------|----------|---------|-------------------------------------------------------------------------------------------|
+| None  |   1.0000 |     926 | name, location, profession, response_style, interests, favorite_drink, favorite_food, pet |
+| 40    |   0.8214 |     697 | name, location, profession, response_style, interests, favorite_drink                     |
+| 15    |   0.7857 |     178 | name, favorite_drink                                                                      |

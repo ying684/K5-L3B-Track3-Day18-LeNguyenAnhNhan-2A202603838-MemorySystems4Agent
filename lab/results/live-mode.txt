@@ -1,0 +1,20 @@
+B3 Live Mode Verification (secrets redacted)
+Provider: openai | Model: gpt-4o-mini | Temperature: 0.0
+
+Standard Slice (first 3 conversations: facts + style + Huế correction): 3 conversations, 30 turns, 4 recall questions
+| Agent              |   Agent tokens only |   Prompt tokens processed |   Cross-session recall |   Response quality |   Memory growth (bytes) |   Compactions |
+|--------------------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Baseline (Offline) |                 780 |                      3460 |                   0.00 |               1.00 |                       0 |             0 |
+| Advanced (Offline) |                 706 |                      7540 |                   1.00 |               5.00 |                     698 |             0 |
+| Baseline (Live)    |                1268 |                     10458 |                   0.00 |               1.00 |                       0 |             0 |
+| Advanced (Live)    |                1321 |                     17371 |                   1.00 |               5.00 |                     698 |             0 |
+Elapsed: Baseline (Offline)=0.01s, Advanced (Offline)=0.08s, Baseline (Live)=44.18s, Advanced (Live)=38.55s
+
+Long-Context Stress (advanced_long_context.json: 1 conversation, 16 turns, 3 recall questions): 1 conversations, 16 turns, 3 recall questions
+| Agent              |   Agent tokens only |   Prompt tokens processed |   Cross-session recall |   Response quality |   Memory growth (bytes) |   Compactions |
+|--------------------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Baseline (Offline) |                2713 |                     22673 |                   0.00 |               1.00 |                       0 |             0 |
+| Advanced (Offline) |                2744 |                     10051 |                   1.00 |               5.00 |                     610 |            11 |
+| Baseline (Live)    |                5130 |                     46115 |                   0.00 |               1.00 |                       0 |             0 |
+| Advanced (Live)    |                4691 |                     17606 |                   1.00 |               5.00 |                     610 |            28 |
+Elapsed: Baseline (Offline)=0.08s, Advanced (Offline)=0.08s, Baseline (Live)=52.32s, Advanced (Live)=48.35s
